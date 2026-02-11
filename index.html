@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Focus Board</title>
+    <meta name="author" content="mohamed ali" />
+    <meta
+      name="description"
+      content="Focus Board | a simple productivity app to organize tasks and stay focused."
+    />
+    <meta property="og:title" content="Focus Board" />
+    <meta
+      property="og:description"
+      content="Organize your tasks and stay focused."
+    />
+    <meta property="og:type" content="website" />
+    <!-- import inter font from: google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- import style file -->
+    <link rel="stylesheet" href="src/style/main.css" />
+    <!-- deffer attribute is for telling browser that:
+      the script is meant to be executed after the document loaded -->
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+
+  <body>
+    <div class="app">
+      <!-- app header -->
+      <header class="app-header">
+        <h1 class="app-title">Focus Board</h1>
+      </header>
+      <!-- main content -->
+      <main class="app-main bg-bg">
+        <!-- create new task section -->
+        <section class="card new-task">
+          <form class="new-task-form">
+            <input class="input" type="text" placeholder="Add a new task…" />
+            <button class="btn" type="submit">Add</button>
+            <button id="clear-btn" class="btn clear-btn" type="button">clear all</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <ul class="task-list"></ul>
+          <footer class="list-footer">
+            <div class="text-msg muted">
+              Check to mark complete. Use filters to view.
+            </div>
+          </footer>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p class="muted">Built with semantic HTML and modern CSS with TS.</p>
+      </footer>
+    </div>
+  </body>
+</html>

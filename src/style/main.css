@@ -1,0 +1,265 @@
+:root {
+  --bg: #0b0c10;
+  --panel: #111318;
+  --panel-elev: #151922;
+  --text: #e8ecf1;
+  --muted: #a9b0bb;
+  --primary: #6aa1ff;
+  --primary-strong: #4a8dff;
+  --success: #31c48d;
+  --danger: #ef5350;
+  --warning: #f6c572;
+  --border: #252a34;
+  --chip: #1a1f2a;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --radius: 14px;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  color: var(--text);
+  background: radial-gradient(
+      1200px 800px at 20% -10%,
+      #213454 0%,
+      transparent 70%
+    ),
+    radial-gradient(1000px 700px at 110% 10%, #2b1f4a 0%, transparent 70%),
+    var(--bg);
+}
+
+.app {
+  max-width: 900px;
+  padding: 20px;
+  margin: 0 auto;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.app-title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.app-main {
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  background: linear-gradient(180deg, var(--panel-elev), var(--panel));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.new-task {
+  padding: 16px;
+}
+
+.new-task-form {
+  display: flex;
+  gap: 10px;
+}
+
+.input {
+  flex: 1;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+}
+
+.btn {
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+}
+.clear-btn {
+  background-color: var(--danger);
+}
+
+.hint {
+  margin: 8px 2px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 12px 0 12px;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.task-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 8px;
+}
+
+.task {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 10px;
+  border-top: 1px dashed var(--border);
+}
+
+.task:first-child {
+  border-top: 0;
+}
+
+.task-checkbox {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+}
+
+.task-content {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  min-width: 0;
+}
+.delete-btn {
+  background-color: transparent;
+  color: white;
+  padding: 2px 8px;
+  font-size: 18px;
+  border-radius: 4px;
+}
+
+.task-title {
+  display: block;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.task-meta {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Completed state visuals */
+.task-checkbox:checked ~ .task-content .task-title {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.task-checkbox:checked ~ .task-content .tag {
+  opacity: 0.6;
+}
+
+/* CSS-only filtering: radios are siblings of list within the same section */
+#filter-active:checked ~ .task-list .task:has(.task-checkbox:checked) {
+  display: none;
+}
+
+#filter-completed:checked ~ .task-list .task:not(:has(.task-checkbox:checked)) {
+  display: none;
+}
+
+.list-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-top: 1px dashed var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.left {
+  opacity: 0.9;
+}
+
+.right {
+  opacity: 0.8;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.app-footer {
+  text-align: center;
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+/* Accessibility helpers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Small screens */
+@media (max-width: 520px) {
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .filters {
+    justify-content: space-between;
+  }
+
+  .select {
+    width: 100%;
+  }
+}
